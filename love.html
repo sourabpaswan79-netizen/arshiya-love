@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arshiya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#050816;
+overflow:hidden;
+height:100vh;
+color:white;
+}
+
+/* BACKGROUND */
+
+canvas{
+position:fixed;
+inset:0;
+z-index:-2;
+}
+
+.bgGlow{
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top,#ff008033,transparent 40%),
+radial-gradient(circle at bottom,#6a5cff33,transparent 40%);
+z-index:-1;
+}
+
+/* INTRO */
+
+#intro{
+position:fixed;
+inset:0;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:999;
+animation:hideIntro 2s forwards;
+animation-delay:5s;
+}
+
+#intro h1{
+font-size:3rem;
+color:#ff4d88;
+text-shadow:0 0 20px #ff4d88;
+animation:pulse 1s infinite;
+text-align:center;
+padding:0 20px;
+}
+
+#intro p{
+margin-top:20px;
+color:#ccc;
+font-size:1rem;
+text-align:center;
+padding:0 20px;
+}
+
+@keyframes hideIntro{
+to{
+opacity:0;
+visibility:hidden;
+}
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.08);
+}
+}
+
+/* MAIN */
+
+.container{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.card{
+width:90%;
+max-width:850px;
+padding:50px;
+border-radius:30px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.08);
+text-align:center;
+box-shadow:0 0 40px rgba(255,0,120,.2);
+animation:showCard 2s ease;
+}
+
+@keyframes showCard{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h2{
+font-size:4rem;
+margin-bottom:20px;
+background:linear-gradient(90deg,#ff4d88,#8b5cf6,#4de2ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.question{
+font-size:1.5rem;
+margin-bottom:40px;
+line-height:2.2rem;
+min-height:100px;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:15px 30px;
+border:none;
+border-radius:100px;
+cursor:pointer;
+font-size:1rem;
+font-weight:600;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+.option1{
+background:linear-gradient(45deg,#ff4d88,#8b5cf6);
+color:white;
+}
+
+.option2{
+background:white;
+color:black;
+}
+
+/* GAME */
+
+#game{
+display:none;
+text-align:center;
+}
+
+#heart{
+font-size:5rem;
+position:absolute;
+cursor:pointer;
+transition:.4s;
+animation:heartBeat 1s infinite;
+touch-action:none;
+user-select:none;
+}
+
+@keyframes heartBeat{
+50%{
+transform:scale(1.2);
+}
+}
+
+#score{
+font-size:2rem;
+margin-top:20px;
+}
+
+/* FINAL */
+
+#final{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.95);
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+animation:fadeIn 2s ease;
+overflow-y:auto;
+}
+
+#final h1{
+font-size:4rem;
+color:#ff4d88;
+margin-bottom:20px;
+animation:pulse 1s infinite;
+}
+
+#final p{
+font-size:1.3rem;
+line-height:2.4rem;
+color:#ddd;
+max-width:800px;
+}
+
+.bigHeart{
+font-size:6rem;
+margin-top:30px;
+animation:heartBeat 1s infinite;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+}
+to{
+opacity:1;
+}
+}
+
+/* FLOATING HEARTS */
+
+.heartFloat{
+position:absolute;
+font-size:20px;
+color:#ff4d88;
+animation:floatUp linear infinite;
+opacity:.7;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(100vh) scale(.5);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) scale(1.5);
+opacity:0;
+}
+}
+
+/* MOBILE */
+
+@media (max-width:768px){
+
+.card{
+padding:30px 20px;
+width:95%;
+}
+
+h2{
+font-size:2.5rem;
+line-height:3rem;
+}
+
+.question{
+font-size:1.1rem;
+line-height:1.8rem;
+min-height:120px;
+}
+
+.buttons{
+flex-direction:column;
+align-items:center;
+gap:15px;
+}
+
+.btn{
+width:90%;
+max-width:320px;
+padding:14px 20px;
+font-size:1rem;
+}
+
+#game h1{
+font-size:2rem;
+}
+
+#game p{
+font-size:1rem;
+line-height:1.6rem;
+padding:0 20px;
+}
+
+#score{
+font-size:1.5rem;
+}
+
+#heart{
+font-size:5rem !important;
+}
+
+#final h1{
+font-size:2.3rem;
+line-height:3rem;
+}
+
+#final p{
+font-size:1rem;
+line-height:2rem;
+}
+
+.bigHeart{
+font-size:4rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bgGlow"></div>
+<canvas id="canvas"></canvas>
+
+<!-- INTRO -->
+
+<div id="intro">
+
+<h1>Hey Cutie Arshiya ❤️</h1>
+
+<p>
+Scanning Heart Database...<br>
+Soulmate Found 💖
+</p>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+<div class="card" id="quizCard">
+
+<h2>Arshiya ❤️</h2>
+
+<div class="question" id="question"></div>
+
+<div class="buttons">
+
+<button class="btn option1" id="btn1"></button>
+<button class="btn option2" id="btn2"></button>
+
+</div>
+
+</div>
+
+<!-- GAME -->
+
+<div id="game">
+
+<h1>Catch The Hearts ❤️</h1>
+
+<p>Catch 5 hearts to unlock secret message 💖</p>
+
+<div id="score">0 / 5</div>
+
+<div id="heart">❤️</div>
+
+</div>
+
+</div>
+
+<!-- FINAL -->
+
+<div id="final">
+
+<h1>I Love You Arshiya ❤️</h1>
+
+<p>
+
+Out of everyone in this world...<br>
+I’m really glad it was you 🌸<br><br>
+
+You are my favorite notification.<br>
+My safest feeling.<br>
+My peace.<br>
+My happiness.<br><br>
+
+And honestly...<br>
+I still fall for you every single day 💖
+
+</p>
+
+<div class="bigHeart">❤️</div>
+
+</div>
+
+<script>
+
+/* QUESTIONS */
+
+const questions = [
+
+{
+q:"Who is the cutest person alive? 😌",
+a1:"Arshiya ❤️",
+a2:"Definitely Arshiya 😂"
+},
+
+{
+q:"Who gets angry for no reason? 😂",
+a1:"Me 😭",
+a2:"Also me 😭"
+},
+
+{
+q:"Who overthinks the most at 3AM? 🌚",
+a1:"Arshiya 🥺",
+a2:"Definitely Arshiya 😂"
+},
+
+{
+q:"If I disappear for 5 mins... 😭",
+a1:"Where are you???",
+a2:"Are you ignoring me?? 😡"
+},
+
+{
+q:"What is my daily job? ❤️",
+a1:"Loving Arshiya",
+a2:"Missing Arshiya"
+},
+
+{
+q:"Who is more dramatic? 🎭",
+a1:"You 😂",
+a2:"Also you 😂"
+},
+
+{
+q:"Who says 'I’m fine' while clearly NOT fine? 😭",
+a1:"Arshiya 🙄",
+a2:"Definitely Arshiya 😂"
+},
+
+{
+q:"What happens when Arshiya smiles? ✨",
+a1:"World becomes beautiful",
+a2:"My heart crashes.exe ❤️"
+},
+
+{
+q:"Who is my favorite person forever? 💖",
+a1:"Arshiya ❤️",
+a2:"Only Arshiya ❤️"
+},
+
+{
+q:"Do you love me? 🥺",
+a1:"YES ❤️",
+a2:"NO 😭"
+}
+
+];
+
+let current = 0;
+
+const q = document.getElementById("question");
+const b1 = document.getElementById("btn1");
+const b2 = document.getElementById("btn2");
+
+function loadQuestion(){
+
+q.innerHTML = questions[current].q;
+
+b1.innerHTML = questions[current].a1;
+
+b2.innerHTML = questions[current].a2;
+
+/* LAST QUESTION NO BUTTON MOVES 😂 */
+
+if(current === 9){
+
+b2.addEventListener("mouseover",moveNoButton);
+
+b2.addEventListener("touchstart",(e)=>{
+
+e.preventDefault();
+
+moveNoButton();
+
+});
+
+}
+
+}
+
+function moveNoButton(){
+
+const x = Math.random()*200 - 100;
+
+const y = Math.random()*200 - 100;
+
+b2.style.transform = `translate(${x}px,${y}px)`;
+
+}
+
+loadQuestion();
+
+b1.onclick = next;
+b2.onclick = next;
+
+function next(){
+
+if(current === 9){
+startGame();
+return;
+}
+
+current++;
+
+loadQuestion();
+
+}
+
+/* GAME */
+
+let score = 0;
+
+function startGame(){
+
+document.getElementById("quizCard").style.display = "none";
+
+document.getElementById("game").style.display = "block";
+
+moveHeart();
+
+}
+
+const heart = document.getElementById("heart");
+
+function moveHeart(){
+
+heart.style.left =
+Math.random() * (window.innerWidth - 150) + "px";
+
+heart.style.top =
+Math.random() * (window.innerHeight - 150) + "px";
+
+}
+
+heart.onclick = ()=>{
+
+navigator.vibrate(100);
+
+score++;
+
+document.getElementById("score").innerHTML =
+score + " / 5 ❤️";
+
+heart.style.fontSize =
+(100 - score * 3) + "px";
+
+moveHeart();
+
+if(score >= 5){
+
+document.getElementById("game").style.display = "none";
+
+document.getElementById("final").style.display = "flex";
+
+heartExplosion();
+
+}
+
+};
+
+/* HEART EXPLOSION ❤️ */
+
+function heartExplosion(){
+
+for(let i=0;i<120;i++){
+
+let h = document.createElement("div");
+
+h.innerHTML = "❤";
+
+h.style.position = "fixed";
+
+h.style.left = "50%";
+
+h.style.top = "50%";
+
+h.style.fontSize =
+20 + Math.random()*40 + "px";
+
+h.style.color = "#ff4d88";
+
+h.style.pointerEvents = "none";
+
+h.style.transition = "2s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.style.transform = `
+translate(
+${(Math.random()-0.5)*2000}px,
+${(Math.random()-0.5)*2000}px
+)
+scale(0)
+`;
+
+h.style.opacity = 0;
+
+},10);
+
+setTimeout(()=>{
+h.remove();
+},2000);
+
+}
+
+}
+
+/* FLOATING HEARTS */
+
+setInterval(()=>{
+
+let h = document.createElement("div");
+
+h.classList.add("heartFloat");
+
+h.innerHTML = "❤";
+
+h.style.left = Math.random()*100 + "vw";
+
+h.style.fontSize = 15 + Math.random()*30 + "px";
+
+h.style.animationDuration = 5 + Math.random()*5 + "s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},10000);
+
+},300);
+
+/* PARTICLES */
+
+const canvas = document.getElementById('canvas');
+
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<120;i++){
+
+particles.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2,
+dx:(Math.random()-.5),
+dy:(Math.random()-.5)
+
+});
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+
+ctx.beginPath();
+
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+ctx.fillStyle='rgba(255,255,255,.8)';
+
+ctx.fill();
+
+p.x += p.dx;
+
+p.y += p.dy;
+
+if(p.x<0 || p.x>canvas.width) p.dx*=-1;
+
+if(p.y<0 || p.y>canvas.height) p.dy*=-1;
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
